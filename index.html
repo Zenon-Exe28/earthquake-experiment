@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earthquake Early Warning System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+  <div class="eq-container">
+
+    <header class="header">
+      <i class="ti ti-seismograph" aria-hidden="true"></i>
+      <span>EarthAlert — Seismic Monitor</span>
+      <span class="live-dot" id="liveDot"></span>
+      <span class="live-label">LIVE</span>
+    </header>
+
+    <div class="status-bar" id="statusBar">
+      <div id="alarmOverlay" class="alarm-overlay"></div>
+      <i class="ti ti-activity status-icon" id="statusIcon" aria-hidden="true"></i>
+      <div class="status-text">
+        <h2 id="statusTitle">Monitoring — No Activity</h2>
+        <p id="statusDesc">Seismic sensors are active. All readings normal.</p>
+      </div>
+      <div class="magnitude-badge" id="magBadge">—</div>
+    </div>
+
+    <div class="wave-canvas-wrap">
+      <div class="wave-label">
+        <span>Seismograph — real-time ground motion</span>
+        <span id="waveHz">0.00 Hz</span>
+      </div>
+      <canvas id="seismoGraph"></canvas>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="m-label">Magnitude</div>
+        <div class="m-value" id="metMag">0.0</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Depth (km)</div>
+        <div class="m-value" id="metDepth">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Alert Level</div>
+        <div class="m-value" id="metLevel">None</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="simulateMinor()">
+        <i class="ti ti-bolt" aria-hidden="true"></i> Minor (M2–3)
+      </button>
+      <button onclick="simulateModerate()">
+        <i class="ti ti-alert-triangle" aria-hidden="true"></i> Moderate (M4–5)
+      </button>
+      <button class="btn-danger" onclick="simulateMajor()">
+        <i class="ti ti-flame" aria-hidden="true"></i> Major (M6+)
+      </button>
+      <button onclick="resetAll()">
+        <i class="ti ti-refresh" aria-hidden="true"></i> Reset
+      </button>
+    </div>
+
+    <div class="log" id="eventLog">
+      <div class="log-entry">[system] Earthquake early warning system initialized.</div>
+      <div class="log-entry">[system] Monitoring sensors: active. Threshold: M2.0</div>
+    </div>
+
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
